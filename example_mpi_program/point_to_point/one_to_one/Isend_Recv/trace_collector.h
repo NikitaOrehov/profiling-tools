@@ -68,7 +68,6 @@ public:
             while (true){
                 std::string temp_name = FolderName + std::to_string(count);
                 if (!std::filesystem::exists(temp_name)){
-                    std::filesystem::create_directory(temp_name);
                     break;
                 }
                 else{
@@ -77,6 +76,8 @@ public:
             }
         }
         PMPI_Bcast(&count, 1, MPI_INT, 0, MPI_COMM_WORLD);
+
+        std::filesystem::create_directory(temp_name);
         FolderName += std::to_string(count);
 
         if (_rank_process == 0){

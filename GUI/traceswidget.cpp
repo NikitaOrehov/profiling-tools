@@ -21,7 +21,7 @@ bool TracesWidget::loadPath(const QString& path) {
         _arrows = &ext->GetArrows();
         _maxEnd = ext->GetMaxEnd();
 
-        _currentScale = 1.0;                       // ← добавить
+        _currentScale = 1.0;
         visibleRect_ = QRectF(0, 0, width(), height());
 
         virtualTraceHeight = _timeScaleHeight + _timeTextHeight
@@ -179,7 +179,7 @@ void TracesWidget::paintEvent(QPaintEvent *event) {
             if (xWidget > clip.right()) break;
             if (wWidget < 1.0) wWidget = 1.0;
 
-            painter.setPen(QPen(color, 1.0));
+            painter.setPen(QPen(Qt::black, 1.0));
             painter.setBrush(QBrush(color));
 
             const QRectF rectF(xWidget, yWidget, wWidget, height_item);

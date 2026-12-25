@@ -62,27 +62,22 @@ public:
             now - _steady_start).count();
     }
 
-    void CreateFolder(){
+    void CreateFolder() {
         int count = 1;
-        if (!_rank_process){
-            while (true){
-                std::string temp_name = FolderName + std::to_string(count);
-                if (!std::filesystem::exists(temp_name)){
-                    std::filesystem::create_directory(temp_name);
-                    break;
-                }
-                else{
-                    count++;
-                }
+        if (_rank_process == 0) {
+            while (std::filesystem::exists(FolderName + std::to_string(count))) {
+                count++;
             }
         }
+        
         PMPI_Bcast(&count, 1, MPI_INT, 0, MPI_COMM_WORLD);
         FolderName += std::to_string(count);
 
-        if (_rank_process == 0){
+        std::filesystem::create_directories(FolderName);
+
+        if (_rank_process == 0) {
             CreateMetaFile();
         }
-
         CreateTraceFile();
     }
 

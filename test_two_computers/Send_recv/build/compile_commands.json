@@ -1,0 +1,8 @@
+[
+{
+  "directory": "D:/institute/profiling-tools/test_two_computers/Send_recv/build",
+  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles\\main.dir\\includes_CXX.rsp -g -o CMakeFiles\\main.dir\\main.cpp.obj -c D:\\institute\\profiling-tools\\test_two_computers\\Send_recv\\main.cpp",
+  "file": "D:/institute/profiling-tools/test_two_computers/Send_recv/main.cpp",
+  "output": "CMakeFiles/main.dir/main.cpp.obj"
+}
+]

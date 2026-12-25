@@ -262,22 +262,51 @@ private:
         }
     }
 
-    void correct_data(){
-        auto min_it = std::min_element(_starts.begin(), _starts.end());
-        size_t index = std::distance(_starts.begin(), min_it);
+    // void correct_data(){
+    //     auto min_it = std::min_element(_starts.begin(), _starts.end());
+    //     size_t index = std::distance(_starts.begin(), min_it);
 
-        for (size_t i = 0; i < _starts.size(); i++){
-            if (i == index) continue;
-            long long int offset = _starts[i] - _starts[index];
-            for (size_t j = 0; j < _traces[i].size() - 1; j++){
-                _traces[i][j].start += offset;
-                _traces[i][j].end += offset;
-            }
-            _traces[i][_traces[i].size() - 1].start += offset;
-            if (_traces[i][_traces[i].size() - 1].end != -1){
-                _traces[i][_traces[i].size() - 1].end += offset;
+    //     for (size_t i = 0; i < _starts.size(); i++){
+    //         if (i == index) continue;
+    //         long long int offset = _starts[i] - _starts[index];
+    //         for (size_t j = 0; j < _traces[i].size() - 1; j++){
+    //             _traces[i][j].start += offset;
+    //             _traces[i][j].end += offset;
+    //         }
+    //         _traces[i][_traces[i].size() - 1].start += offset;
+    //         if (_traces[i][_traces[i].size() - 1].end != -1){
+    //             _traces[i][_traces[i].size() - 1].end += offset;
+    //         }
+    //     }
+    // }
+
+    void correct_data(){
+        std::vector<long long> init_end_times(_traces.size(), 0);
+        long long max_init_end = 0;
+
+        for (size_t i = 0; i < _traces.size(); i++) {
+            for (const auto& item : _traces[i]) {
+                if (item.name == "MPI_Init") {
+                    init_end_times[i] = item.end;
+                    if (item.end > max_init_end) {
+                        max_init_end = item.end;
+                    }
+                    break;
+                }
             }
         }
+
+
+        for (size_t i = 0; i < _traces.size(); i++) {
+            long long offset = max_init_end - init_end_times[i];
+
+            for (auto& item : _traces[i]) {
+                item.start += offset;
+                item.end += offset;
+            }
+        }
+
+        qDebug() << "Traces aligned by MPI_Init end. Max init end:" << max_init_end;
     }
 
 };

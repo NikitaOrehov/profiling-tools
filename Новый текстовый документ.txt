@@ -1,0 +1,45 @@
+1. Общая схема нашего MPI-кластера
+На каждом компьютере должны быть:
+- Windows;
+- MS-MPI Runtime;
+- служба MS-MPI Launch Service;
+- пользователь mpiuser с одинаковым паролем;
+- доступность компьютеров друг для друга по сети.
+SDK нужен на компьютере, где компилируется программа.
+
+Важно: у нас уже получился успешный запуск, хотя версии MS-MPI на двух ПК отличались. Поэтому переустанавливать их только ради этого эксперимента не нужно.
+
+2. Полная инструкция: команды настройки
+
+Этап A. Проверка пользователя
+net user mpiuser
+Если пользователя ещё нет, его можно создать: net user mpiuser * /add  
+net localgroup Administrators mpiuser /add  
+net localgroup
+
+Этап B. Проверка MS-MPI
+where.exe mpiexec
+mpiexec -?
+Get-Service MSMPILaunchSvc
+sc.exe start MSMPILaunchSvc
+netstat -ano | findstr :8677  ожидаем TCP    0.0.0.0:8677    0.0.0.0:0    LISTENING
+
+Этап C. Проверка сети
+ping 192.168.0.103
+Test-NetConnection 192.168.0.103 -Port 8677
+
+Этап D. Запуск под mpiuser
+runas /user:DESKTOP-295AI18\mpiuser "powershell.exe -NoExit"
+whoami
+
+Этап E. Запуск тестовой программы
+На первом компьютере:
+cd C:\MPI_test
+dir hello.exe
+mpiexec -hosts 2 192.168.0.104 1 192.168.0.103 1 -wdir C:\MPI_test -savecreds main.exe
+
+
+
+g++ main.cpp -o main.exe -I"C:\Program Files (x86)\Microsoft SDKs\MPI\Include" -L"C:\Program Files (x86)\Microsoft SDKs\MPI\Lib\x64" -lmsmpi -static -static-libgcc -static-libstdc++
+
+D:\tools\Qt\6.12.1\mingw_64\bin\windeployqt.exe D:\institute\profiling-tools\GUI\build\Desktop_Qt_6_12_1_MinGW_64_bit_Release\GUI.exe

@@ -13,11 +13,11 @@ static void run_benchmark(int rank, int n, MPI_Datatype dtype) {
     int partner = 1 - rank;
 
     MPI_Barrier(MPI_COMM_WORLD);
-    MPI_Request request;
+    MPI_Request request[EXCHANGES];
 
     for (int it = 0; it < EXCHANGES; it++) {
         if (rank == 0) {
-            MPI_Isend(buf, n, dtype, partner, 0, MPI_COMM_WORLD, &request);
+            MPI_Isend(buf, n, dtype, partner, 0, MPI_COMM_WORLD, &request[it]);
         } else {
             MPI_Recv(buf, n, dtype, partner, 0, MPI_COMM_WORLD, MPI_STATUS_IGNORE);
         }

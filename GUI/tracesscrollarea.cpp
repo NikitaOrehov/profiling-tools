@@ -168,8 +168,8 @@ void TracesScrollArea::updateVisibleRect() {
 void TracesScrollArea::zoomToMouse(double factor, const QPoint& globalPos) {
     if (!tracesWidget) return;
 
-    const double ABS_MIN_SCALE = 0.02;
-    const double ABS_MAX_SCALE = 200.0;
+    const double ABS_MIN_SCALE = 0.0002;
+    const double ABS_MAX_SCALE = 2000.0;
 
     double oldScale = tracesWidget->getScale();
     double newScale = oldScale * factor;
